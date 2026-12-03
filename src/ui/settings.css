@@ -57,3 +57,6 @@
 .stamp-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
 .stamp-chips li { display: flex; align-items: center; gap: 6px; max-width: 100%; overflow-wrap: anywhere; padding: 4px 7px; border-radius: 12px; background: #ffdc69; color: #17392e; }
 .stamp-chips button { flex-shrink: 0; border: 0; background: transparent; padding: 2px 4px; font-size: 15px; }
+
+.update-actions { margin-top: 12px; }
+.update-actions + .settings-note:empty { display: none; }

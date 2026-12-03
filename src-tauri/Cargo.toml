@@ -1,6 +1,6 @@
 [package]
 name = "deskbreaker"
-version = "0.1.0"
+version = "0.1.1"
 description = "A tiny desktop stress-relief toy"
 edition = "2021"
 [build-dependencies]

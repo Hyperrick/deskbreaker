@@ -1,11 +1,14 @@
 <script lang="ts">
+  import type { ReleaseCheck } from '../updates/state.svelte';
   import { t } from '../i18n';
   import StartArtwork from './StartArtwork.svelte';
   let {
+    updates,
     onstart,
     onsettings,
     reduced,
   }: {
+    updates: ReleaseCheck;
     onstart: () => void;
     onsettings: () => void;
     reduced: boolean;
@@ -23,6 +26,14 @@
         {t('start.settings')}
       </button>
     </header>
+    {#if updates.version && !updates.dismissed}
+      <div class="start-update" aria-live="polite">
+        <span>{t('updates.available', { version: updates.version })}</span>
+        <button type="button" onclick={() => updates.open()}>{t('updates.view')}</button>
+        <button type="button" aria-label={t('updates.dismiss')} onclick={() => (updates.dismissed = true)}>×</button>
+        {#if updates.openFailed}<span>{t('updates.openError')}</span>{/if}
+      </div>
+    {/if}
     <div class="start-body">
       <div class="start-copy">
         <div class="start-kicker">

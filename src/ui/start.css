@@ -234,3 +234,19 @@
     transition: none;
   }
 }
+
+.start-update {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 16px;
+  color: #d3e4cf;
+  font-size: 13px;
+}
+.start-update button {
+  border: 0;
+  background: transparent;
+  color: #ffdc69;
+  padding: 4px;
+}

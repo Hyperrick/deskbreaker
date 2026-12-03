@@ -1,11 +1,13 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import type { ReleaseCheck } from '../updates/state.svelte';
   import { t } from '../i18n';
   import type { DisplayInfo } from '../desktop/capture';
   import StampChips from './StampChips.svelte';
   import ScreenShareGuide from './ScreenShareGuide.svelte';
 
   let {
+    updates,
     muted,
     reduced,
     playing,
@@ -35,6 +37,7 @@
     oncancel,
     onstampTexts,
   }: {
+    updates: ReleaseCheck;
     muted: boolean;
     reduced: boolean;
     playing: boolean;
@@ -128,6 +131,24 @@
           >
         {/if}
       </div>
+      {#if nativeCapture}
+        <div class="settings-actions update-actions">
+          <button onclick={() => updates.check()} disabled={updates.status === 'checking'}>
+            {t(updates.status === 'checking' ? 'updates.checking' : 'updates.check')}
+          </button>
+          {#if updates.status === 'available' && updates.version}
+            <button onclick={() => updates.open()}>{t('updates.view')}</button>
+          {/if}
+        </div>
+        <p class="settings-note" aria-live="polite">
+          {#if updates.status === 'current'}{t('updates.current')}
+          {:else if updates.status === 'error'}{t('updates.error')}
+          {:else if updates.status === 'available' && updates.version}
+            {t('updates.available', { version: updates.version })}
+          {/if}
+          {#if updates.openFailed}{t('updates.openError')}{/if}
+        </p>
+      {/if}
       <StampChips entries={stampTexts} onchange={onstampTexts} />
       {#if playing}
         <h3>{t('settings.desktop')}</h3>

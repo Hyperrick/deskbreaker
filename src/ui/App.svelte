@@ -3,6 +3,7 @@
   import { Game } from '../engine/game';
   import ToolWheel from './ToolWheel.svelte';
   import SettingsPanel from './SettingsPanel.svelte';
+  import { ReleaseCheck } from '../updates/state.svelte';
   import StartScreen from './StartScreen.svelte';
   import Countdown from './Countdown.svelte';
   import { CountdownSounds } from '../audio/countdown-sounds';
@@ -463,7 +464,9 @@
     tool = 'hammer';
     coverage = 0;
   }
+  const updates = new ReleaseCheck();
   onMount(() => {
+    if (captureAvailable()) void updates.check();
     document.documentElement.lang = locale;
     document.title = t('app.title');
     nativeCapture = captureAvailable();
@@ -563,10 +566,11 @@
     {/if}
   </div>
   {#if !playing}
-    <StartScreen onstart={startReal} onsettings={showSettings} {reduced} />
+    <StartScreen onstart={startReal} onsettings={showSettings} {reduced} {updates} />
   {/if}
   {#if settingsOpen}
     <SettingsPanel
+      {updates}
       {muted}
       {reduced}
       {playing}
