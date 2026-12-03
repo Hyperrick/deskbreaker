@@ -1,0 +1,84 @@
+.screen-guide {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border: 1px solid #b7c2aa;
+  border-radius: 7px;
+  background: #f1f1e6;
+  color: #33493d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.screen-guide h2 {
+  margin: 0 0 5px;
+  font-size: 17px;
+}
+.screen-guide p {
+  margin: 0;
+}
+.screen-guide ol {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+.screen-guide li {
+  padding-left: 4px;
+  margin: 5px 0;
+}
+.screen-guide .screen-guide-error {
+  margin: 10px 0;
+  color: #9c482c;
+  font-weight: 600;
+}
+.screen-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.screen-guide-actions button {
+  padding: 8px 11px;
+  border: 1px solid #a5b39d;
+  border-radius: 4px;
+  background: #fffdf0;
+  color: #3f5949;
+  font-size: 12px;
+  font-weight: 600;
+}
+.screen-guide-actions button.primary {
+  background: #466a52;
+  color: white;
+  border-color: #466a52;
+}
+.screen-guide-actions button:disabled {
+  opacity: 0.5;
+}
+@media (max-width: 600px) {
+  .screen-guide {
+    padding: 14px;
+  }
+}
+.screen-guide-progress {
+  display: block;
+  margin-bottom: 4px;
+  color: #71826c;
+  font: 10px monospace;
+  letter-spacing: 1px;
+}
+.screen-guide p + p {
+  margin-top: 9px;
+}
+.screen-guide-actions {
+  margin-top: 14px;
+}
+.screen-guide-select {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.screen-guide-select select {
+  border: 1px solid #a5b39d;
+  border-radius: 4px;
+  padding: 7px 9px;
+  color: #3f5949;
+  background: #fffdf0;
+}

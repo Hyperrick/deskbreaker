@@ -1,0 +1,19 @@
+[package]
+name = "deskbreaker"
+version = "0.1.0"
+description = "A tiny desktop stress-relief toy"
+edition = "2021"
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[dependencies.serde]
+version = "1"
+features = ["derive"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+screencapturekit = { version = "11.1.0", features = ["macos_14_0"] }

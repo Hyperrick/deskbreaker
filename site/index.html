@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deskbreaker — A very productive break</title>
+<meta name="description" content="Turn a screenshot of your Mac desktop into a playground for nine tools. A little break from everything.">
+<link rel="canonical" href="https://deskbreaker.patrickft.de/">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="./"><span>✳</span> deskbreaker</a><nav aria-label="Project links">
+<a class="github-link" href="https://github.com/Hyperrick/deskbreaker" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.01.08-2.12 0 0 .67-.21 2.2.82A7.7 7.7 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.11.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+GitHub</a>
+<a href="https://patrickft.de/" target="_blank" rel="noopener noreferrer">PatrickFT ↗</a>
+</nav></header>
+<main>
+<section class="hero">
+<div>
+<h1>One of those days? <em>Take it out on your desktop.</em></h1>
+<p class="intro">Grab a hammer. Stamp the spreadsheet <strong>NO BUDGET</strong>. Then wash it all away before your next meeting.</p>
+<a class="download" href="Deskbreaker-0.1.0-macos-arm64.zip" download>Download for Mac <span aria-hidden="true">↓</span></a>
+<p class="requirements">Free · Apple silicon · macOS 14+ · v0.1.0</p>
+</div>
+<figure class="monitor">
+  <div class="screen">
+    <video id="gameplay-preview" muted loop playsinline preload="none"
+      aria-label="Deskbreaker gameplay" hidden></video>
+    <div id="stamp-fallback" class="stamp-fallback">
+      <img src="icon.png" alt="" width="90" height="90">
+      <button id="stamp-preview" type="button">Stamp this screen</button>
+      <output id="imprint" aria-live="polite"></output>
+    </div>
+  </div>
+  <div class="bezel"><span>DESKBREAKER</span><span class="power" aria-hidden="true"></span></div>
+</figure>
+</section>
+<section class="audience" aria-labelledby="audience-title">
+  <h2 id="audience-title">For anyone who’s ever wanted to hit their spreadsheet.</h2>
+  <div class="details">
+    <article><span aria-hidden="true">⌘</span><h3>For the overbooked</h3><p>Your calendar is full, the spreadsheet has fourteen tabs, and someone just wrote “quick sync.” You’ve got time for one swing.</p></article>
+    <article><span aria-hidden="true">✦</span><h3>For the family PC kids</h3><p>Remember the ridiculous little desktop games you’d play after school? The hammer is back. So are the termites.</p></article>
+    <article><span aria-hidden="true">↻</span><h3>For a five-minute break</h3><p>Right-click to pick one of nine tools, make a mess, then wash it away. Your real desktop carries on as usual.</p></article>
+  </div>
+</section>
+<section class="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Just play.</h2>
+  <p>Make a mess. Wash it off. Get back to your day.</p>
+</section>
+</main>
+<footer><span>✳ Deskbreaker</span><a href="https://patrickft.de/" target="_blank" rel="noopener noreferrer">A game by Patrick Fürderer-Tosolini</a></footer>
+<script src="stamp.js" defer></script>
+</body>
+</html>

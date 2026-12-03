@@ -1,0 +1,23 @@
+node_modules/
+dist/
+src-tauri/target/
+output/
+.DS_Store
+
+.playwright-cli/
+
+.zcode/
+.env
+.env.*
+!.env.example
+
+# Local secrets, signing material and audio source exports
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.certSigningRequest
+.DS_Store
+assets/audio/originals/

@@ -1,0 +1,124 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #e8eee5;
+  background: #102b26;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+button,
+select {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #f3b576;
+  outline-offset: 3px;
+}
+.game-shell,
+.display {
+  width: 100%;
+  height: 100%;
+}
+.display {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: crosshair;
+  touch-action: none;
+  background: #101712;
+}
+.display.cleaning {
+  cursor: cell;
+}
+.display.starting {
+  visibility: hidden;
+}
+.desktop-canvas,
+.tool-canvas,
+.effect-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.effect-canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+.tool-canvas {
+  z-index: 2;
+  pointer-events: none;
+}
+.glass {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+ .game-hud {
+  position: absolute;
+  inset: 22px 26px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+  z-index: 4;
+  color: #fff9e9;
+}
+.game-instructions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.game-instructions span, .game-percent {
+  background: #112b23ed;
+  border: 1px solid #b9e9a85c;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px #0008;
+}
+.game-instructions span {
+  padding: 10px 13px;
+  font: 800 clamp(12px, 1vw, 16px)/1.2 Arial, sans-serif;
+  letter-spacing: .04em;
+}
+.game-instructions span:first-child { color: #ffdc69; }
+.game-percent {
+  display: grid;
+  min-width: 130px;
+  padding: 10px 16px;
+  text-align: right;
+}
+.game-percent > span {
+  color: #b9e9a8;
+  font: 800 10px/1.2 Arial, sans-serif;
+  letter-spacing: .11em;
+}
+.game-percent strong {
+  color: #ffdc69;
+  font: 900 clamp(27px, 2.8vw, 40px)/1 Arial, sans-serif;
+  letter-spacing: -.04em;
+}
+.game-percent small { font-size: .58em; }
+@media (max-width: 600px) {
+  .game-hud {
+    inset: 10px 12px auto;
+  }
+}
